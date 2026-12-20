@@ -26,3 +26,17 @@
 /* Healthy Mama uses an original dashboard capture. */
 .healthy-real-preview img{object-position:center top}
 .gallery-figure img{max-height:610px}
+
+/* Technical case study, without simulated gameplay imagery. */
+.systems-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.systems-grid>article{min-width:0;padding:17px 18px;background:#172638;border:1px solid #2d4152;border-radius:10px}
+.systems-grid h4{font-size:15px;margin:0 0 7px;color:#e8f2f8}
+.systems-grid p{font-size:13px;line-height:1.65;margin-bottom:12px}
+.systems-grid .system-assets{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0}
+.systems-grid .system-assets li{font:11px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;color:#a7d6cf;background:#122332;border:1px solid #315052;border-radius:5px;padding:4px 6px;overflow-wrap:anywhere;max-width:100%}
+#case-study-experience{padding-left:20px;margin-bottom:0}
+#case-study-experience li{margin:6px 0}
+@media(max-width:600px){.systems-grid{grid-template-columns:1fr}.game-label{left:25px}}
+
+/* Original desktop operations screenshot. */
+.hotel-real-preview img{object-position:center top}

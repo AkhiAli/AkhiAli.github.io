@@ -49,10 +49,23 @@ const PROJECTS = {
     ]
   },
   elaria: {
-    category: 'GAME DEVELOPMENT', title: 'Shadows of Elaria',
-    description: 'A fantasy RPG project built with Unreal Engine 5, with interactive NPCs, modular gameplay components, and quest-driven exploration.',
-    highlights: ['DataTable-driven branching dialogue', 'Reusable dialogue and quest-giver Blueprint components', 'Inventory interactions, item checks, and key-based gate logic', 'NPC health bars, combat interactions, and packaging workflows'],
-    tags: ['Unreal Engine 5','Blueprints','Game Design'], repo: '', demo: ''
+    category: 'GAME DEVELOPMENT · TEAM PROJECT', title: 'Echoes of Elaria',
+    description: 'A third-person fantasy role-playing game developed as a team project in Unreal Engine 5.8. The player explores the Verdant Flats, interacts with NPCs, completes quests, collects and uses items, unlocks routes and encounters enemies. My GitHub contributions span core gameplay systems, the player interaction experience and a boss encounter.',
+    highlightsHeading: 'My contributions',
+    highlights: [
+      'Implemented the dialogue and quest systems using Blueprint actor components, DataTables, structured dialogue options and quest data.',
+      'Developed inventory item-use functionality, including consumable handling and a separate quest-item inventory.',
+      'Implemented key-based gates and refined the interaction range and on-screen prompt.',
+      'Added attacking and health-bar feedback, plus the boss fight and its AI behavior assets.'
+    ],
+    tags: ['Unreal Engine 5.8','Blueprints','UMG','DataTables','Behavior Trees'], repo: '', demo: '',
+    systems: [
+      {title:'NPC dialogue & quests', detail:'Reusable actor components separate dialogue, quest-giving and quest-log responsibilities. DataTables and UI widgets support conversation options, quest objectives, progress and rewards.', assets:['BPAC_DialogueComponent','BPAC_QuestGiverComponent','BPAC_QuestLogComponent','DT_Dialogue · DT_QuestData']},
+      {title:'Inventory & progression', detail:'Inventory and quest-item components, a consumable handler and key-gated progression provide a reusable foundation for pickups, item use and unlocking routes.', assets:['BPAC_InventoryComponent','BPAC_QuestInventory','BPFL_ConsumableHandler','BP_KeyGate']},
+      {title:'Interaction & HUD', detail:'Contextual interaction prompts, quest indicators, inventory UI and health bars help connect the gameplay systems to the player.', assets:['BP_PlayerCharacter','WBP_InteractPrompt','WBP_InventoryUI','WBP_HealthBar']},
+      {title:'Boss encounter', detail:'A dedicated boss map, AI controller, behavior tree and attack, chase and patrol task assets establish the encounter’s gameplay structure.', assets:['Bossfight map','BP_AI_Boss','BT_Boss','BT_Task_BossAttack']}
+    ],
+    experience: ['Explore the Verdant Flats and approach NPCs to interact, converse and accept quests.','Track objectives through the quest interface; collect items, use consumables and unlock key-controlled routes.','Encounter hostile characters and the boss, with health and combat feedback to guide play.']
   },
   daily: {
     category: 'FULL-STACK WEB APPLICATION', title: 'DailyDish Meal Kit Platform',
@@ -82,10 +95,39 @@ const PROJECTS = {
     tags: ['Java','JavaFX','Maven','MVC'], repo: '', demo: ''
   },
   hotel: {
-    category: 'DESKTOP APPLICATION', title: 'Hotel Reservation System',
-    description: 'A Java desktop booking and administration project using SQLite for persistent data storage.',
-    highlights: ['Guest and reservation management', 'Integrated login and kiosk navigation', 'Single-window administrative dashboard', 'JDBC database access with SQLite'],
-    tags: ['Java','JavaFX','SQLite','JDBC'], repo: '', demo: ''
+    category: 'DESKTOP APPLICATION · COURSE PROJECT', title: 'Hotel Reservation System',
+    description: 'APD Hotel is a single-window JavaFX desktop application built on a hotel reservation course project, later polished into a working portfolio demonstration. It combines a guided guest reservation kiosk with a staff operations console and SQLite persistence. A JDBC service connects the revised interface to the original relational schema.',
+    highlights: [
+      'Five-step guest booking flow with dates, guest counts, room selection, contact information, add-ons, and calculated pricing',
+      'Date-overlap availability checks, room-capacity validation, and atomic reservation, room, add-on, and billing writes',
+      'Staff sign-in with salted password hashing, reservation search, status transitions, guest editing, and room service-status management',
+      'Live dashboard metrics, local payment records, outstanding balances, guest feedback, and persistent SQLite data',
+      'Ten passing database integration tests and a full UI walkthrough using fictional demonstration records'
+    ],
+    tags: ['Java 21','JavaFX','SQLite','JDBC','Maven','JUnit 5'], repo: '', demo: '',
+    galleryDir: 'hotel',
+    galleryIntro: 'Original screenshots captured from the upgraded JavaFX application running with its SQLite demo database. All guest details, bookings, prices and payment records are fictional; the application does not charge cards.',
+    gallery: [
+      {file:'01-welcome.png', label:'Welcome', title:'Guest reservation kiosk', caption:'The guest-facing home screen offers direct booking, feedback and staff sign-in, with a room catalog and nightly sample rates.'},
+      {file:'02-stay.png', label:'Stay details', title:'Travel dates and party size', caption:'Choose check-in and check-out dates, adults and children before requesting available rooms.'},
+      {file:'03-room-selection.png', label:'Rooms', title:'Date-aware room selection', caption:'Room cards show available quantities, capacities and rates for the chosen stay. The application validates that the selected rooms fit the party.'},
+      {file:'04-guest-details.png', label:'Guest details', title:'Primary guest contact form', caption:'Validated name, email and phone inputs capture the fictional guest’s contact information.'},
+      {file:'05-add-ons.png', label:'Add-ons', title:'Optional services', caption:'Choose nightly or per-reservation extras such as breakfast, parking and spa access.'},
+      {file:'06-review.png', label:'Review', title:'Calculated reservation summary', caption:'A three-night deluxe stay with two nightly extras calculates $717.00 for the room, $117.00 in add-ons and $108.42 in illustrative tax, for a $942.42 total.'},
+      {file:'07-confirmation.png', label:'Confirmation', title:'Booking saved in SQLite', caption:'The confirmation reference is generated after the validated reservation and associated records are committed to the database.'},
+      {file:'08-staff-login.png', label:'Staff login', title:'Staff authentication', caption:'Staff sign in through the same desktop window. The demo validates the credentials against a salted password hash.'},
+      {file:'09-dashboard.png', label:'Dashboard', title:'Hotel operations overview', caption:'Database queries populate active bookings, arrivals, bookable inventory, stored guest profiles and payment balances.'},
+      {file:'10-reservations.png', label:'Reservations', title:'Search and manage reservations', caption:'Staff search by reference, guest or room, filter statuses, and use rule-checked arrival, departure and cancellation actions.'},
+      {file:'11-guests.png', label:'Guests', title:'Guest directory', caption:'Search fictional saved profiles and view their booking counts and associated totals; profiles can be edited by staff.'},
+      {file:'12-rooms.png', label:'Housekeeping', title:'Room inventory and service status', caption:'Review room types, capacity and nightly rates, see tonight’s availability, and update housekeeping or maintenance status.'},
+      {file:'13-payment-form.png', label:'Record payment', title:'Local payment record', caption:'A staff form records a sample amount against an outstanding reservation. It is a bookkeeping feature, not a connected payment processor.'},
+      {file:'14-payment-history.png', label:'Payment history', title:'Persisted payment history', caption:'The fictional $100.00 payment appears in the transaction history and decreases the reservation’s outstanding balance.'},
+      {file:'15-feedback.png', label:'Feedback', title:'Guest feedback review', caption:'The staff view displays locally saved guest ratings and comments from the kiosk feedback form.'}
+    ],
+    workflows: [
+      {title:'Guest reservation workflow', steps:['Enter travel dates and the number of adults and children.','Choose available rooms with enough capacity, enter contact details and select extras.','Review calculated charges and confirm to persist the reservation and receive a reference.']},
+      {title:'Staff operations workflow', steps:['Authenticate and use the operations dashboard to monitor bookings and availability.','Search and manage reservations, guest profiles and housekeeping service status.','Log received payments against outstanding bookings and review guest feedback.']}
+    ]
   },
   emora: {
     category: 'WEB APP · TEAM PROTOTYPE', title: 'Emora — Emotional Growth Companion',
@@ -132,9 +174,26 @@ const dialog = document.getElementById('project-dialog');
 const closeButton = dialog.querySelector('.dialog-close');
 const gallery = document.getElementById('dialog-gallery');
 const galleryTabs = document.getElementById('gallery-tabs');
+function renderCaseStudy(project) {
+  const section = document.getElementById('dialog-case-study');
+  section.hidden = !project.systems?.length;
+  if (section.hidden) return;
+  document.getElementById('case-study-systems').replaceChildren(...project.systems.map(system => {
+    const card = document.createElement('article');
+    const heading = document.createElement('h4'); heading.textContent = system.title;
+    const detail = document.createElement('p'); detail.textContent = system.detail;
+    const assets = document.createElement('ul'); assets.className = 'system-assets';
+    system.assets.forEach(asset => { const item = document.createElement('li'); item.textContent = asset; assets.append(item); });
+    card.append(heading,detail,assets);
+    return card;
+  }));
+  document.getElementById('case-study-experience').replaceChildren(...project.experience.map(step => {
+    const li = document.createElement('li'); li.textContent = step; return li;
+  }));
+}
 function renderGallery(project) {
   gallery.hidden = !project.gallery?.length;
-  dialog.classList.toggle('has-gallery', !gallery.hidden);
+  dialog.classList.toggle('has-gallery', !gallery.hidden || !!project.systems?.length);
   galleryTabs.replaceChildren();
   if (gallery.hidden) return;
   document.getElementById('gallery-note').textContent = project.galleryIntro || 'Original application screenshots.';
@@ -176,6 +235,7 @@ document.querySelectorAll('.project-detail').forEach(button => button.addEventLi
   document.getElementById('dialog-category').textContent = p.category;
   document.getElementById('dialog-title').textContent = p.title;
   document.getElementById('dialog-description').textContent = p.description;
+  document.getElementById('dialog-highlights-heading').textContent = p.highlightsHeading || 'Highlights';
   document.getElementById('dialog-highlights').replaceChildren(...p.highlights.map(h => { const li=document.createElement('li'); li.textContent=h; return li; }));
   document.getElementById('dialog-tags').replaceChildren(...p.tags.map(t => { const span=document.createElement('span'); span.textContent=t; return span; }));
   const links = document.getElementById('dialog-links');
@@ -184,6 +244,7 @@ document.querySelectorAll('.project-detail').forEach(button => button.addEventLi
     if (!url) return;
     const a=document.createElement('a'); a.href=url; a.textContent=label; a.target='_blank'; a.rel='noopener noreferrer'; links.append(a);
   });
+  renderCaseStudy(p);
   renderGallery(p);
   dialog.showModal();
   dialog.scrollTop = 0;

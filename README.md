@@ -49,3 +49,21 @@ Captured from the uploaded Next.js production build in the app's own **Fictional
 Before exposing any live demo, continue to use the isolated fictional workspace, and do not expose a real family's circle. The production build and unit tests ran locally; server-side Supabase authentication, row-level security, invitation handling, real receipt storage and multi-user syncing were not verified by this capture.
 
 If the portfolio is already personalized, merge Healthy Mama's project card/data, the shared gallery logic, and the `assets/healthy-mama/` folder into your current files. This package is based on the previous DailyDish portfolio ZIP and preserves that gallery and the removed Contact navigation item.
+
+
+## Echoes of Elaria case study
+
+The title is corrected to match the Unreal Engine project file. The card describes it as a team game and the project details distinguish the author's contributions from broader team gameplay. The technical breakdown is based on the actual 5.8 project descriptor, GitHub asset tree, and commit history, including the user's commits for quests/dialogue, interaction range and prompt, inventory item use, key gates, attacks/health bars, and boss fight.
+
+The private repository link and code contents are not added to the public portfolio. No Unreal Engine gameplay was run in this environment: Unreal assets are stored in Git LFS, and the large GDD document could not be retrieved through the GitHub connection. Until original screenshots or a video are provided, the card uses the existing stylized illustration explicitly labeled "Illustrative preview." No screenshot is simulated or claimed as actual gameplay. The system description identifies the assets present and contribution commits, not a gameplay test result.
+
+To add real media later, provide the GDD document, landscape gameplay captures, or a short recording showing the menu, Verdant Flats, NPC dialogue, quest UI, inventory, progression and boss encounter. Only publish media that your team has permission to share.
+
+
+## Hotel Reservation System walkthrough
+
+The portfolio card and 15-screen gallery use genuine JavaFX scene captures of the enhanced APD Hotel application, rendered against a fresh fictional SQLite demonstration database. The application has a new JavaFX single-window interface, date-aware reservations, staff authentication, room inventory, searchable guest/reservation tables, billing records and feedback. The original course project models, schema and FXML prototypes were retained; the new operational interface uses a transactional JDBC service. All images show fictional data, not actual hotel guests or financial transfers.
+
+The Java 21 sources compiled in the capture environment and ten JUnit integration tests passed. The real application UI flow was exercised using JavaFX's headless rendering; a sample reservation was created, a local payment recorded, the guest/reservation search tested, and the records reopened from SQLite. No real charge, deployed server or Windows UI was tested. Some legacy FXML screens (advanced loyalty, refunds, exports) are not connected to the new application.
+
+If you already personalized your website or contact links, merge the Hotel project card/data, existing gallery assets and related CSS instead of replacing your personal settings. The DailyDish and Healthy Mama galleries and Echoes of Elaria case study are preserved.
