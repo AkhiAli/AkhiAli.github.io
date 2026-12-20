@@ -67,3 +67,9 @@ The portfolio card and 15-screen gallery use genuine JavaFX scene captures of th
 The Java 21 sources compiled in the capture environment and ten JUnit integration tests passed. The real application UI flow was exercised using JavaFX's headless rendering; a sample reservation was created, a local payment recorded, the guest/reservation search tested, and the records reopened from SQLite. No real charge, deployed server or Windows UI was tested. Some legacy FXML screens (advanced loyalty, refunds, exports) are not connected to the new application.
 
 If you already personalized your website or contact links, merge the Hotel project card/data, existing gallery assets and related CSS instead of replacing your personal settings. The DailyDish and Healthy Mama galleries and Echoes of Elaria case study are preserved.
+
+## Emora — Emotional Growth Companion walkthrough
+
+The Emora card and 19-screen gallery feature genuine Chromium captures from a functional non-AI extension of the original PRJ566 team React/Express prototype, running on an isolated embedded PostgreSQL demo database. Captures use fictional records; no real personal wellness information is displayed. The edition covers journal history, session preparation and post-session reflections, coping tools, personal goals, non-AI recorded data trends, account data export and deletion. Calendar reminders use downloadable .ics events; there is no push notification service. Support is a limited word check and an always-available resource panel, not clinical assessment. The website is static, so it presents the walkthrough rather than hosting the Express app itself.
+
+Replace your website with this folder on GitHub Pages (or merge the Emora project card/data and assets/emora into your already-customized site). The DailyDish, Healthy Mama, Hotel Reservation System galleries and Echoes of Elaria technical case study are preserved.

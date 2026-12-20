@@ -130,10 +130,44 @@ const PROJECTS = {
     ]
   },
   emora: {
-    category: 'WEB APP · TEAM PROTOTYPE', title: 'Emora — Emotional Growth Companion',
-    description: 'A wellness-focused prototype designed around user personas and guided reflection between counseling sessions.',
-    highlights: ['Emotion and experience tracking concept', 'Persona-driven experience design', 'Structured insights and reflection workflows', 'Interactive prototype presentation and walkthroughs'],
-    tags: ['Product Design','UI/UX','Prototyping'], repo: '', demo: ''
+    category: 'FULL-STACK WEB APP · TEAM PROJECT / PORTFOLIO EXTENSION', title: 'Emora — Emotional Growth Companion',
+    description: 'Emora began as a PRJ566 team prototype and Software Design Specification for a personal reflection workspace between counselling sessions. This functional portfolio extension implements the practical non-AI workflows using React, Express and embedded PostgreSQL, with genuine persistence, account-specific data access and a responsive interface.',
+    highlights: [
+      'Account registration and sign-in with salted scrypt passwords, cookie sessions, owner-scoped record access and AES-256-GCM encrypted record content',
+      'Searchable journal entries with emotion, numeric intensity, triggers, thoughts and physical sensations; server-side date and required-field validation',
+      'Counselling session schedules, preparation topics, questions, goals, linked journal entries, post-session reflections and downloadable calendar reminders',
+      'Structured thought records, optional breathing and grounding exercises, saved practice history, manual takeaways, personal goals and date-range progress charts',
+      'JSON data export, account deletion, always-available support resources and a limited keyword-based prompt; no AI, clinical claims or real wellness data',
+      'Twelve passing API integration tests, a database-restart persistence test included in that total, and an actual desktop and mobile browser walkthrough'
+    ],
+    tags: ['React','Vite','Node.js','Express','PostgreSQL','PGlite','AES-256-GCM'], repo: '', demo: '',
+    galleryDir: 'emora',
+    galleryIntro: 'Genuine screenshots from the upgraded Emora application running against its embedded PostgreSQL demo database. All records are fictional. The original project was collaborative; this extension is a portfolio demonstration, not a medical or crisis service. AI processing is excluded. Calendar reminders require import into a calendar application.',
+    gallery: [
+      {file:'01-welcome.png', label:'Sign in', title:'Sign in or explore the fictional demo', caption:'Register or authenticate, or create an isolated seeded demo workspace without providing personal information.'},
+      {file:'02-dashboard.png', label:'Dashboard', title:'Personal reflection dashboard', caption:'See journal counts, upcoming sessions, saved exercises, active goals and recent journal entries. Quick emotion buttons open the editor.'},
+      {file:'03-journal.png', label:'Journal', title:'Searchable journal history', caption:'Review saved entries and their emotion and intensity values; filter by text, emotion or date.'},
+      {file:'04-new-entry.png', label:'New entry', title:'Record an emotional check-in', caption:'Create a dated entry with emotion, intensity, notes and optional trigger, situation, thoughts and physical sensations.'},
+      {file:'05-journal-search.png', label:'Saved entry', title:'Search a newly persisted journal entry', caption:'The browser walkthrough saved a fictional entry and then verified that a specific search returned it from the database-backed workspace.'},
+      {file:'06-sessions.png', label:'Sessions', title:'Counselling session overview', caption:'Review planned, completed or cancelled sessions, see linked records, export calendar alarms and manage session-associated goals.'},
+      {file:'07-session-prep.png', label:'Preparation', title:'Prepare topics, questions and goals', caption:'Organize what to discuss and what to ask before a planned counselling session.'},
+      {file:'08-linked-journal.png', label:'Linked entries', title:'Attach relevant journal entries', caption:'Choose journal entries belonging to the current account. The server verifies ownership of all selected records.'},
+      {file:'09-post-session.png', label:'Reflection', title:'Post-session insights and next steps', caption:'Record takeaways and next steps after a session; this is user-authored reflection, not generated analysis.'},
+      {file:'10-coping.png', label:'Coping tools', title:'Self-guided reflection and coping activities', caption:'Access a structured thought record, a simple breathing timer and a sensory grounding checklist; review saved practice history.'},
+      {file:'11-thought-record.png', label:'Thought record', title:'Structured thought record', caption:'Record a situation, a thought, evidence for and against it, and a balanced alternative perspective. Optionally link an existing journal entry.'},
+      {file:'12-breathing.png', label:'Breathing', title:'Optional gentle breathing timer', caption:'Start, pause or finish a quiet timer at any time and save observations; it is not clinical guidance.'},
+      {file:'13-grounding.png', label:'Grounding', title:'Sensory grounding checklist', caption:'Complete or skip sensory prompts and optionally save a personal reflection.'},
+      {file:'14-progress.png', label:'Trends', title:'Date-range progress charts', caption:'Visualize recorded intensity, selected emotion frequency, user-entered trigger labels and exercise counts. Trends appear only with at least three entries.'},
+      {file:'19-takeaways.png', label:'Takeaways', title:'User-authored takeaways and goals', caption:'Review recent session and exercise reflections together with personal goals. No AI-created insight or diagnostic interpretation is shown.'},
+      {file:'15-goal.png', label:'Goals', title:'Create a trackable personal goal', caption:'Capture a small next step, link it to an optional counselling session, and update its completion status.'},
+      {file:'16-settings.png', label:'Privacy', title:'User data settings', caption:'Download an account-specific JSON file or confirm permanent deletion of live account records and sessions. The export was verified in Chromium.'},
+      {file:'18-support.png', label:'Support', title:'Support resources and boundaries', caption:'Support resources are available independently of any journal word-check result. Emora is a non-clinical demo, not an emergency service.'},
+      {file:'17-mobile.png', label:'Mobile', title:'Responsive mobile workspace', caption:'The dashboard adapts to a 390-pixel viewport with a responsive menu and readable activity tiles.'}
+    ],
+    workflows: [
+      {title:'Journal and counselling preparation',steps:['Create a private fictional journal entry with an emotion, intensity and notes.','Search the journal; open an upcoming session and attach the relevant entries.','Capture questions and goals; optionally export a calendar reminder, then record post-session takeaways.']},
+      {title:'Coping and progress',steps:['Complete a thought record or optional breathing/grounding activity and save a reflection.','Review exercise history, journal-based charts and user-authored takeaways.','Create or update a personal goal, or use settings to export or delete live account data.']}
+    ]
   }
 };
 

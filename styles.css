@@ -40,3 +40,7 @@
 
 /* Original desktop operations screenshot. */
 .hotel-real-preview img{object-position:center top}
+
+.emora-real-preview img{object-position:center top}
+/* Keep purely decorative glows inside narrow viewports. */
+@media(max-width:600px){.ambient-one{width:100vw;right:0}.ambient-two{width:100vw;left:0}html{overflow-x:clip}}
