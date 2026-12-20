@@ -14,10 +14,39 @@ const PROFILE = {
  */
 const PROJECTS = {
   care: {
-    category: 'WEB APPLICATION · IN DEVELOPMENT', title: 'Caregiving Coordination Platform',
-    description: 'An accessible, family-focused care management experience designed to reduce information silos between caregivers. The application concept includes scheduling, appointment history, contacts, care rotations, healthcare concerns, and expense records.',
-    highlights: ['Care calendar for upcoming and past appointments', 'Shared schedules and important contacts', 'Medical receipt tracking and recurring caregiver payments', 'Mobile-friendly progressive web app approach'],
-    tags: ['PWA','Full-stack','Care Technology'], repo: '', demo: ''
+    category: 'WEB APPLICATION · IN DEVELOPMENT', title: 'Healthy Mama — Caregiving Coordination',
+    description: 'A full-stack progressive web app built to help family members coordinate care from a shared workspace. Healthy Mama brings appointments, daily caregiver coverage, contacts, medication schedules, concerns, notes and financial tracking into a single responsive interface, with Supabase-backed family circles and an isolated fictional demo mode.',
+    highlights: [
+      'Dashboard with upcoming appointments, uncovered caregiver days, priority concerns and payment reminders',
+      'Searchable past and upcoming appointments, a shared calendar, and weekly shift planning',
+      'Medication records with multiple scheduled times and amounts; contacts and appointment-linked concerns',
+      'Medical expense logs, receipt-attachment support in connected private circles, and CSV exports',
+      'Recurring caregiver payment plans with flat or hourly rates, due dates, payment history, and downloadable calendar reminders',
+      'Responsive installable PWA interface; Supabase authentication, family invitations and database row-level access rules'
+    ],
+    tags: ['Next.js','React','TypeScript','Tailwind CSS','Supabase','PostgreSQL','PWA'], repo: '', demo: '',
+    galleryDir: 'healthy-mama',
+    galleryIntro: 'Original Healthy Mama application screens captured in its isolated fictional demo. No real family, medical, or financial records were used.',
+    gallery: [
+      {file:'01-overview.png', label:'Overview', title:'Family care dashboard', caption:'A shared overview surfaces upcoming appointments, uncovered caregiver days, concerns, payment reminders and recent care notes.'},
+      {file:'02-appointments.png', label:'Appointments', title:'Appointment records and search', caption:'Browse upcoming and past visits or search for a provider, location, appointment details, or outcome.'},
+      {file:'03-calendar.png', label:'Calendar', title:'Shared care calendar', caption:'A month view marks scheduled appointments, family events and caregiver shifts, with the selected day’s schedule alongside.'},
+      {file:'04-coverage.png', label:'Coverage', title:'Caregiver roster and coverage', caption:'The seven-day view shows assigned caregivers and days needing coverage alongside scheduled shifts.'},
+      {file:'05-schedule-shifts.png', label:'Schedule shifts', title:'Weekly caregiver scheduler', caption:'Choose a caregiver, select days in the week, and set a shift type and custom start and end times.'},
+      {file:'06-concerns.png', label:'Concerns', title:'Priority concerns', caption:'Organize open questions and concerns by priority, link them to upcoming appointments, and track resolution.'},
+      {file:'07-medications.png', label:'Medications', title:'Shared medication record', caption:'The demo uses fictional medication names, strengths and amounts to illustrate the list without exposing real care information.'},
+      {file:'08-medication-editor.png', label:'Medication editor', title:'Medication schedule editor', caption:'The original form supports more than one scheduled time and amount. The values shown are placeholders, not medical instructions.'},
+      {file:'09-contacts.png', label:'Contacts', title:'Care-team contacts', caption:'Keep providers and caregivers in one directory with contact information and roles.'},
+      {file:'10-care-notes.png', label:'Care notes', title:'Shared care notes', caption:'Maintain dated care notes and handoff information for family coordination.'},
+      {file:'11-worker-payments.png', label:'Worker payments', title:'Caregiver payment plans and due dates', caption:'Sample plans show recurring payment schedules, outstanding amounts, due indicators, calendar reminders and payment-history controls.'},
+      {file:'12-record-payment.png', label:'Record payment', title:'Hourly payment calculation', caption:'A fictional 4.5-hour payment at $22 per hour produces a $99.00 record; the app records payments rather than transferring funds.'},
+      {file:'13-medical-expenses.png', label:'Medical expenses', title:'Medical expense log', caption:'Track fictional expenses, amounts, categories and tax-review flags with year filtering, search and CSV export. Receipt uploads require a connected private circle.'},
+      {file:'14-mobile.png', label:'Mobile', title:'Responsive mobile application', caption:'The compact mobile dashboard uses a phone-friendly bottom navigation layout for access during day-to-day care.'}
+    ],
+    workflows: [
+      {title:'Daily care coordination', steps:['Check the overview for appointments, open concerns, and days needing coverage.','Open the calendar or schedule caregiver shifts; search appointment records and log relevant outcomes.','Keep medication schedules, care-team contacts, questions and handoff notes in one place.']},
+      {title:'Caregiving financials', steps:['Record expenses and mark items for later review; use a connected private circle for receipt attachments.','Create repeating flat or hourly worker payment plans and review due dates.','Record hours and payment status; review history, export records, or download calendar reminders.']}
+    ]
   },
   elaria: {
     category: 'GAME DEVELOPMENT', title: 'Shadows of Elaria',
@@ -30,6 +59,12 @@ const PROJECTS = {
     description: 'A full-stack meal-kit storefront developed with Node.js, Express, EJS, Bootstrap, and MongoDB. It supports distinct shopping and data-clerk workflows using server-rendered views, session-based navigation, and a Mongoose data model.',
     highlights: ['Categorized catalog and featured meals rendered from meal-kit records', 'Customer and data-clerk interfaces with session-based route checks', 'Shopping cart with quantity updates, removal, and calculated totals', 'Catalog creation, editing, deletion, featured status, and image-upload forms', 'Checkout designed to generate an order-confirmation email through Mailgun'],
     tags: ['Node.js','Express','MongoDB','Mongoose','EJS','Bootstrap'], repo: '', demo: '',
+    galleryDir: 'dailydish',
+    galleryIntro: 'Original application screens captured locally with sample meal kits and demo accounts.',
+    workflows: [
+      {title:'Customer workflow', steps:['Browse featured meals or the full menu.','Sign in as a customer and select Buy to add meals.','Update quantities or remove items, then review the subtotal, tax and total before placing an order.']},
+      {title:'Data-clerk workflow', steps:['Sign in as a data clerk to open the meal-kit catalog.','View, add, edit or delete meal-kit records.','Update pricing, ingredients, cooking time, servings, images and featured status.']}
+    ],
     gallery: [
       {file:'01-home.png', label:'Home', title:'Home page', caption:'The landing page introduces DailyDish and directs visitors to the meal-kit menu.'},
       {file:'02-featured.png', label:'Featured', title:'Featured meals', caption:'Featured meal-kit records are selected and displayed with their original food images, descriptions and prices.'},
@@ -102,13 +137,23 @@ function renderGallery(project) {
   dialog.classList.toggle('has-gallery', !gallery.hidden);
   galleryTabs.replaceChildren();
   if (gallery.hidden) return;
+  document.getElementById('gallery-note').textContent = project.galleryIntro || 'Original application screenshots.';
+  const workflows = document.getElementById('gallery-workflows');
+  workflows.replaceChildren(...(project.workflows || []).map(workflow => {
+    const card = document.createElement('div');
+    const title = document.createElement('h4'); title.textContent = workflow.title;
+    const list = document.createElement('ol');
+    workflow.steps.forEach(step => {const li = document.createElement('li'); li.textContent = step; list.append(li);});
+    card.append(title,list);
+    return card;
+  }));
   const entries = project.gallery;
   function select(index) {
     const entry = entries[index];
-    const src = 'assets/dailydish/' + entry.file;
+    const src = 'assets/' + project.galleryDir + '/' + entry.file;
     const image = document.getElementById('gallery-image');
     image.src = src;
-    image.alt = entry.title + ' — DailyDish screenshot';
+    image.alt = entry.title + ' — ' + project.title + ' screenshot';
     document.getElementById('gallery-image-link').href = src;
     document.getElementById('gallery-full-link').href = src;
     document.getElementById('gallery-title').textContent = entry.title;

@@ -22,3 +22,7 @@
 .walkthrough-grid li{font-size:13px;margin:6px 0}
 @media(max-width:600px){.walkthrough-grid{grid-template-columns:1fr;gap:10px}.gallery-figure figcaption{padding:13px}.gallery-tabs button{padding:6px 9px;font-size:11px}}
 .project-dialog.has-gallery .dialog-close{position:sticky;top:0;right:auto;float:right;z-index:3;margin:-12px -14px 0 12px;width:36px;height:36px;line-height:1;border-radius:8px;background:#18283a;border:1px solid #344b5f}
+
+/* Healthy Mama uses an original dashboard capture. */
+.healthy-real-preview img{object-position:center top}
+.gallery-figure img{max-height:610px}

@@ -28,7 +28,7 @@ Alternatively, drag the folder into a static hosting service such as Netlify.
 
 - This is a static portfolio; it does not collect or store visitor data.
 - Fonts are fetched from Google Fonts when online; system fonts are used if unavailable.
-- Projects and screenshots are editable. DailyDish uses original application screenshots; the other illustrated project cards are stylized representations.
+- Projects and screenshots are editable. DailyDish and Healthy Mama use original application screenshots; the other illustrated project cards are stylized representations.
 
 ## DailyDish walkthrough
 
@@ -39,3 +39,13 @@ The screenshots were captured from the uploaded Express application using its or
 Before sharing a live DailyDish demo publicly, resolve the access-control issue in the uploaded source: the login form currently allows clients to select their own role, and the add-meal POST route has no clerk guard. Use a trusted role stored on the server and enforce it on all clerk routes; verify the deployed database/session and email configuration separately.
 
 If you've already personalized the portfolio, merge the DailyDish card, project data, gallery markup/logic/styles, and `assets/dailydish/` directory into your current files rather than overwriting your personalized contact information or project links.
+
+## Healthy Mama walkthrough
+
+The Healthy Mama card now shows the real dashboard and an interactive gallery with 14 original screenshots. They cover overview, appointments, calendar, coverage, the shift editor, concerns, medication records and editor, contacts, notes, worker payments, the payment form, medical expenses and the mobile layout.
+
+Captured from the uploaded Next.js production build in the app's own **Fictional demo** workspace, with no Supabase environment values. The seed examples and added demonstration entries are fictional. No family account, private database, actual medication, payment transfer, or receipt file was used. The original application source was not changed for the screenshots.
+
+Before exposing any live demo, continue to use the isolated fictional workspace, and do not expose a real family's circle. The production build and unit tests ran locally; server-side Supabase authentication, row-level security, invitation handling, real receipt storage and multi-user syncing were not verified by this capture.
+
+If the portfolio is already personalized, merge Healthy Mama's project card/data, the shared gallery logic, and the `assets/healthy-mama/` folder into your current files. This package is based on the previous DailyDish portfolio ZIP and preserves that gallery and the removed Contact navigation item.
