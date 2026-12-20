@@ -18,7 +18,7 @@ Open `index.html` in a browser, or serve the folder using VS Code Live Server or
 ## Publish for free with GitHub Pages
 
 1. Create a new public GitHub repository (for example, `portfolio`).
-2. Upload `index.html`, `styles.css`, `script.js`, and optionally `README.md` to the repository root.
+2. Upload `index.html`, `styles.css`, `script.js`, the entire `assets/` directory, and optionally `README.md` to the repository root.
 3. In repository Settings → Pages → Build and deployment, select **Deploy from a branch**, branch `main`, folder `/ (root)`.
 4. GitHub will display the published URL when deployment completes. Add that exact URL to your resume's contact header.
 
@@ -28,4 +28,14 @@ Alternatively, drag the folder into a static hosting service such as Netlify.
 
 - This is a static portfolio; it does not collect or store visitor data.
 - Fonts are fetched from Google Fonts when online; system fonts are used if unavailable.
-- Projects and screenshots are editable. The illustrated cards are stylized representations, not actual application screenshots.
+- Projects and screenshots are editable. DailyDish uses original application screenshots; the other illustrated project cards are stylized representations.
+
+## DailyDish walkthrough
+
+The DailyDish portfolio card now uses a browser capture of the original home page. Open **View project details** for seven selectable screenshots, a full-size image link, and customer and data-clerk workflows.
+
+The screenshots were captured from the uploaded Express application using its original EJS templates, Bootstrap 5.3.8, images, route handlers, and bundled sample meal catalog. A local read/update data adapter and memory session store replaced MongoDB for this capture, and fictional demo identities were used. Login via bcrypt, menu browsing, adding two meals, updating quantity, subtotal/tax calculation, a customer denial on the clerk page, clerk sign-in, and opening the edit form were exercised. No actual customer data, public-site access, checkout submission, or email delivery was used or verified.
+
+Before sharing a live DailyDish demo publicly, resolve the access-control issue in the uploaded source: the login form currently allows clients to select their own role, and the add-meal POST route has no clerk guard. Use a trusted role stored on the server and enforce it on all clerk routes; verify the deployed database/session and email configuration separately.
+
+If you've already personalized the portfolio, merge the DailyDish card, project data, gallery markup/logic/styles, and `assets/dailydish/` directory into your current files rather than overwriting your personalized contact information or project links.

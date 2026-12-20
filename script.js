@@ -27,9 +27,18 @@ const PROJECTS = {
   },
   daily: {
     category: 'FULL-STACK WEB APPLICATION', title: 'DailyDish Meal Kit Platform',
-    description: 'A web storefront built with Node.js, Express, EJS, and MongoDB with functionality for shoppers and administrative staff.',
-    highlights: ['Customer and clerk role-based routes', 'Product catalog with categories and featured meals', 'Meal-kit CRUD and image uploading', 'Shopping cart and checkout email integration'],
-    tags: ['Node.js','Express','MongoDB','EJS'], repo: '', demo: ''
+    description: 'A full-stack meal-kit storefront developed with Node.js, Express, EJS, Bootstrap, and MongoDB. It supports distinct shopping and data-clerk workflows using server-rendered views, session-based navigation, and a Mongoose data model.',
+    highlights: ['Categorized catalog and featured meals rendered from meal-kit records', 'Customer and data-clerk interfaces with session-based route checks', 'Shopping cart with quantity updates, removal, and calculated totals', 'Catalog creation, editing, deletion, featured status, and image-upload forms', 'Checkout designed to generate an order-confirmation email through Mailgun'],
+    tags: ['Node.js','Express','MongoDB','Mongoose','EJS','Bootstrap'], repo: '', demo: '',
+    gallery: [
+      {file:'01-home.png', label:'Home', title:'Home page', caption:'The landing page introduces DailyDish and directs visitors to the meal-kit menu.'},
+      {file:'02-featured.png', label:'Featured', title:'Featured meals', caption:'Featured meal-kit records are selected and displayed with their original food images, descriptions and prices.'},
+      {file:'03-login.png', label:'Log in', title:'Customer and data-clerk login', caption:'The login form presents separate customer and data-clerk workflows.'},
+      {file:'04-menu.png', label:'Menu', title:'Categorized menu', caption:'Signed-in customers can browse meal kits grouped by cuisine and use Buy to add items to their cart.'},
+      {file:'05-cart.png', label:'Cart', title:'Shopping cart and order summary', caption:'Two meal kits with updated quantities demonstrate a $40.97 subtotal, $4.10 tax and $45.07 grand total. The screenshot is from a sample cart; no order was submitted.'},
+      {file:'06-clerk-catalog.png', label:'Clerk catalog', title:'Data-clerk meal-kit catalog', caption:'The clerk interface exposes controls for loading, adding, editing and deleting meal-kit records.'},
+      {file:'07-edit-meal.png', label:'Edit meal', title:'Edit a meal kit', caption:'A populated product form allows a clerk to update meal details, pricing, cooking time, servings, image and featured status.'}
+    ]
   },
   nexus: {
     category: 'DESKTOP APPLICATION', title: 'Nexus Cloud Provisioning System',
@@ -86,6 +95,36 @@ filters.forEach(button => button.addEventListener('click', () => {
 
 const dialog = document.getElementById('project-dialog');
 const closeButton = dialog.querySelector('.dialog-close');
+const gallery = document.getElementById('dialog-gallery');
+const galleryTabs = document.getElementById('gallery-tabs');
+function renderGallery(project) {
+  gallery.hidden = !project.gallery?.length;
+  dialog.classList.toggle('has-gallery', !gallery.hidden);
+  galleryTabs.replaceChildren();
+  if (gallery.hidden) return;
+  const entries = project.gallery;
+  function select(index) {
+    const entry = entries[index];
+    const src = 'assets/dailydish/' + entry.file;
+    const image = document.getElementById('gallery-image');
+    image.src = src;
+    image.alt = entry.title + ' — DailyDish screenshot';
+    document.getElementById('gallery-image-link').href = src;
+    document.getElementById('gallery-full-link').href = src;
+    document.getElementById('gallery-title').textContent = entry.title;
+    document.getElementById('gallery-caption').textContent = entry.caption;
+    [...galleryTabs.children].forEach((tab,i) => tab.setAttribute('aria-pressed', String(i === index)));
+  }
+  entries.forEach((entry,index) => {
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.textContent = entry.label;
+    tab.setAttribute('aria-pressed', 'false');
+    tab.addEventListener('click', () => select(index));
+    galleryTabs.append(tab);
+  });
+  select(0);
+}
 document.querySelectorAll('.project-detail').forEach(button => button.addEventListener('click', () => {
   const p = PROJECTS[button.dataset.project];
   if (!p) return;
@@ -100,7 +139,9 @@ document.querySelectorAll('.project-detail').forEach(button => button.addEventLi
     if (!url) return;
     const a=document.createElement('a'); a.href=url; a.textContent=label; a.target='_blank'; a.rel='noopener noreferrer'; links.append(a);
   });
+  renderGallery(p);
   dialog.showModal();
+  dialog.scrollTop = 0;
   closeButton.focus();
 }));
 closeButton.addEventListener('click', () => dialog.close());
