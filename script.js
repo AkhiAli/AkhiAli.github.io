@@ -88,43 +88,11 @@ const PROJECTS = {
       {file:'07-edit-meal.png', label:'Edit meal', title:'Edit a meal kit', caption:'A populated product form allows a clerk to update meal details, pricing, cooking time, servings, image and featured status.'}
     ]
   },
-  'forgotten-century': {
-    category: '3D ENVIRONMENT & GAME ART · GAM536 TEAM PROJECT', title: 'The Forgotten Century',
-    description: 'The Forgotten Century is a dark fantasy Soulslike game concept set in Verlonen, a city where different historical eras collide. Our team assembled a Victorian street environment in Blender to convey the world through architecture, props, character animation and atmosphere. My primary environment contribution was the scene composition, lighting, road, background and ground fog, alongside my individual 3D asset work.',
-    highlightsHeading: 'My contributions',
-    highlights: [
-      'Built the Victorian street composition, arranging shared architectural assets and props along a cobblestone road, and created the supernatural oversized moon background.',
-      'Balanced cool moonlight and warm lantern illumination by refining light positions, intensity and colour; tuned volumetric ground fog for atmosphere without obscuring the scene.',
-      'Developed the moon emission material and a noise-driven fog shader; reviewed materials, shadows, visibility and visual consistency from the rendering camera.',
-      'Modeled a reusable wooden barrel and longsword; created a UV-mapped barrel with individual wooden boards, metal bands, rivets, a 1024 × 1024 wood texture and a procedural metal material.',
-      'Investigated camera occlusion caused by the source meshes used for procedural placement, and refined the environment composition before the final team cinematic render.'
-    ],
-    tags: ['Blender','3D Modeling','UV Mapping','Material Nodes','Volumetric Lighting','Environment Art','Cinematic Composition'], repo: '', demo: '',
-    trailer: {
-      src: 'assets/forgotten-century/the-forgotten-century-trailer.mp4',
-      poster: 'assets/forgotten-century/10-trailer-wide.jpg',
-      specs: '0:49 · 1080p',
-      caption: 'The original team trailer (48.7 seconds) showcases the game concept and its animated Victorian street sequence. The environment, lighting and atmospheric effects highlighted in my contribution are visible near the end. The trailer and character animation are collaborative work.'
-    },
-    galleryDir: 'forgotten-century', galleryHeading: 'Blender production breakdown',
-    galleryIntro: 'Original render, Blender screenshots and shader graphs extracted from the team’s Game Design Document (December 8, 2026), plus two stills from the supplied cinematic trailer. These images document the environment and individual asset work, not gameplay from a released game.',
-    gallery: [
-      {file:'01-final-render.png', label:'Final render', title:'Moonlit Victorian street', caption:'Final scene render from the production document. Repeated buildings, warm lanterns, foreground fog and an oversized moon establish Verlonen’s supernatural atmosphere.'},
-      {file:'02-scene-layout.png', label:'Scene layout', title:'Integrated environment in Blender', caption:'The original Blender viewport shows the road, row houses, prop placement and atmospheric fog. Shared assets and my environment work come together in the composed street.'},
-      {file:'03-moon-background.png', label:'Moon setup', title:'Oversized moon and background', caption:'The moon background is positioned to anchor the skyline and reinforce the unreal scale of the dark fantasy setting.'},
-      {file:'04-moon-shader.png', label:'Moon shader', title:'Emissive moon material', caption:'The Blender nodes connect an image texture to an Emission shader and Material Output to create the luminous moon effect.'},
-      {file:'05-fog-shader.png', label:'Fog shader', title:'Procedural volumetric fog material', caption:'Texture coordinates, noise, a color ramp and a density multiplier feed Principled Volume. The material creates depth and atmosphere through controlled ground fog.'},
-      {file:'06-barrel-model.png', label:'Barrel model', title:'Modular wooden barrel model', caption:'My original environmental prop includes wooden staves, four metal bands and rivets. Beveling, duplication and mirroring helped create its curved profile.'},
-      {file:'07-barrel-uv.png', label:'UV inspection', title:'Barrel body UV checker', caption:'A checker texture reveals the UV layout across the individual wooden boards, allowing inspection before applying final materials.'},
-      {file:'08-barrel-textured.png', label:'Textured barrel', title:'Final reusable barrel asset', caption:'The revised asset uses a 1024 × 1024 wood texture and noise/color-ramp based metal material with roughness and metallic values for weathered bands.'},
-      {file:'09-sword-model.png', label:'Longsword', title:'Individual longsword model', caption:'A basic early-game longsword designed and modeled as part of the asset-production assignment.'},
-      {file:'10-trailer-wide.jpg', label:'Trailer scene', title:'Cinematic wide shot', caption:'A still at 0:33 from the supplied team trailer, showing the animated characters in the completed environment with ground fog, lanterns and the moon.'},
-      {file:'11-trailer-close.jpg', label:'Trailer close-up', title:'Cinematic character close-up', caption:'A still at 0:37 highlighting the relationship between the team’s animated plague doctor assets and the environment lighting.'}
-    ],
-    workflows: [
-      {title:'Environment production', steps:['Compose the Victorian street, prepare the background and integrate existing architectural models and props.','Tune contrasting moon and lantern lighting; add and refine procedural ground fog.','Review the camera framing and resolve visibility and source-mesh render issues before integrating the animated characters.']},
-      {title:'Individual asset production', steps:['Model the curved barrel body, staves, metal bands and rivets with mesh editing and modifiers.','Inspect the board and lid UVs, seams and texture density; apply the wood texture and procedural weathered metal.','Review how the reusable asset looks in the original rendered environment.']}
-    ]
+  nexus: {
+    category: 'DESKTOP APPLICATION', title: 'Nexus Cloud Provisioning System',
+    description: 'A JavaFX desktop interface that models infrastructure provisioning and resource allocation, with a modular services-and-repositories architecture.',
+    highlights: ['Authentication and secure access workflows', 'Server resource capacity validation', 'Deployment constraints and security rules', 'Dashboard views for allocations and deployments'],
+    tags: ['Java','JavaFX','Maven','MVC'], repo: '', demo: ''
   },
   hotel: {
     category: 'DESKTOP APPLICATION · COURSE PROJECT', title: 'Hotel Reservation System',
@@ -240,28 +208,6 @@ const dialog = document.getElementById('project-dialog');
 const closeButton = dialog.querySelector('.dialog-close');
 const gallery = document.getElementById('dialog-gallery');
 const galleryTabs = document.getElementById('gallery-tabs');
-const trailerSection = document.getElementById('dialog-trailer');
-const trailerVideo = document.getElementById('trailer-video');
-function resetTrailer() {
-  if (trailerVideo.hasAttribute('src')) {
-    trailerVideo.pause();
-    trailerVideo.removeAttribute('src');
-    trailerVideo.removeAttribute('poster');
-    trailerVideo.load();
-  }
-  trailerSection.hidden = true;
-}
-function renderTrailer(project) {
-  resetTrailer();
-  if (!project.trailer) return;
-  const trailer = project.trailer;
-  trailerSection.hidden = false;
-  trailerVideo.poster = trailer.poster;
-  trailerVideo.src = trailer.src;
-  document.getElementById('trailer-specs').textContent = trailer.specs;
-  document.getElementById('trailer-caption').textContent = trailer.caption;
-  document.getElementById('trailer-full-link').href = trailer.src;
-}
 function renderCaseStudy(project) {
   const section = document.getElementById('dialog-case-study');
   section.hidden = !project.systems?.length;
@@ -281,10 +227,9 @@ function renderCaseStudy(project) {
 }
 function renderGallery(project) {
   gallery.hidden = !project.gallery?.length;
-  dialog.classList.toggle('has-gallery', !gallery.hidden || !!project.systems?.length || !!project.trailer);
+  dialog.classList.toggle('has-gallery', !gallery.hidden || !!project.systems?.length);
   galleryTabs.replaceChildren();
   if (gallery.hidden) return;
-  document.getElementById('gallery-heading').textContent = project.galleryHeading || 'Application walkthrough';
   document.getElementById('gallery-note').textContent = project.galleryIntro || 'Original application screenshots.';
   const workflows = document.getElementById('gallery-workflows');
   workflows.replaceChildren(...(project.workflows || []).map(workflow => {
@@ -334,13 +279,10 @@ document.querySelectorAll('.project-detail').forEach(button => button.addEventLi
     const a=document.createElement('a'); a.href=url; a.textContent=label; a.target='_blank'; a.rel='noopener noreferrer'; links.append(a);
   });
   renderCaseStudy(p);
-  renderTrailer(p);
   renderGallery(p);
   dialog.showModal();
   dialog.scrollTop = 0;
   closeButton.focus();
 }));
-function closeProject() { resetTrailer(); dialog.close(); }
-closeButton.addEventListener('click', closeProject);
-dialog.addEventListener('close', () => { if (!dialog.open) resetTrailer(); });
-dialog.addEventListener('click', e => { if(e.target===dialog) closeProject(); });
+closeButton.addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', e => { if(e.target===dialog) dialog.close(); });
