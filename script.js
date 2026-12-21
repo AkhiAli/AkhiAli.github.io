@@ -233,6 +233,53 @@ function configureLink(id, value, prefix = '') {
   link.href = prefix + value;
 }
 configureLink('email-link', PROFILE.email, 'mailto:');
+const emailCard = document.getElementById('contact-email-card');
+const emailAddress = document.getElementById('email-link');
+const copyEmailButton = document.getElementById('copy-email');
+const emailNote = document.getElementById('contact-email-note');
+
+function copyEmailLegacy(email) {
+  const input = document.createElement('textarea');
+  input.value = email;
+  input.setAttribute('readonly', '');
+  input.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+  document.body.append(input);
+  input.select();
+  input.setSelectionRange(0, input.value.length);
+  try { return document.execCommand('copy'); }
+  catch { return false; }
+  finally { input.remove(); copyEmailButton.focus({preventScroll:true}); }
+}
+if (PROFILE.email) {
+  emailAddress.textContent = PROFILE.email;
+  copyEmailButton.hidden = false;
+  copyEmailButton.addEventListener('click', async () => {
+    let copied = false;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(PROFILE.email);
+        copied = true;
+      }
+    } catch { /* Permission can be denied; try the fallback below. */ }
+    if (!copied) copied = copyEmailLegacy(PROFILE.email);
+    if (copied) {
+      emailNote.textContent = 'Email address copied. Paste it into your preferred email service.';
+    } else {
+      // If the browser blocks both clipboard APIs, select the visible address.
+      const selection = window.getSelection();
+      if (selection) {
+        const range = document.createRange();
+        range.selectNodeContents(emailAddress);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      emailNote.textContent = 'Copying was blocked by your browser. You can select and copy the address manually.';
+    }
+  });
+} else {
+  emailCard.hidden = true;
+  emailNote.hidden = true;
+}
 configureLink('github-link', PROFILE.github);
 configureLink('linkedin-link', PROFILE.linkedin);
 if (PROFILE.email && PROFILE.github && PROFILE.linkedin) document.querySelector('.contact-hint')?.remove();
