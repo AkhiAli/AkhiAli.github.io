@@ -5,7 +5,7 @@
 const PROFILE = {
   email: 'abu.ali8135@gmail.com',
   github: 'https://github.com/AkhiAli',
-  linkedin: 'www.linkedin.com/in/abu-ubaidah-ali'
+  linkedin: 'https://www.linkedin.com/in/abu-ubaidah-ali'
 };
 
 /**
