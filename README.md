@@ -28,7 +28,7 @@ Alternatively, drag the folder into a static hosting service such as Netlify.
 
 - This is a static portfolio; it does not collect or store visitor data.
 - Fonts are fetched from Google Fonts when online; system fonts are used if unavailable.
-- Projects and screenshots are editable. DailyDish and Healthy Mama use original application screenshots; the other illustrated project cards are stylized representations.
+- Projects and screenshots are editable. DailyDish, Healthy Mama, Hotel Reservation System and Emora use original application screenshots. The Forgotten Century uses real Blender evidence and its original team trailer; Echoes of Elaria still uses a clearly labeled illustration.
 
 ## DailyDish walkthrough
 
@@ -73,3 +73,12 @@ If you already personalized your website or contact links, merge the Hotel proje
 The Emora card and 19-screen gallery feature genuine Chromium captures from a functional non-AI extension of the original PRJ566 team React/Express prototype, running on an isolated embedded PostgreSQL demo database. Captures use fictional records; no real personal wellness information is displayed. The edition covers journal history, session preparation and post-session reflections, coping tools, personal goals, non-AI recorded data trends, account data export and deletion. Calendar reminders use downloadable .ics events; there is no push notification service. Support is a limited word check and an always-available resource panel, not clinical assessment. The website is static, so it presents the walkthrough rather than hosting the Express app itself.
 
 Replace your website with this folder on GitHub Pages (or merge the Emora project card/data and assets/emora into your already-customized site). The DailyDish, Healthy Mama, Hotel Reservation System galleries and Echoes of Elaria technical case study are preserved.
+
+
+## The Forgotten Century — Blender project & trailer
+
+This team project replaces Nexus Cloud Provisioning System. The Games filter includes it. Its card uses the original final render from the December 8, 2026 Game Design Document; the project detail includes 11 original production images and an embedded, locally hosted team trailer (48.7 seconds, 1920 × 1080, H.264/AAC). The original video was copied without re-encoding. Visitors can play, pause, scrub, use fullscreen, or open the video in its own tab. It loads only when the project is opened and played and stops when its dialog closes.
+
+The case study distinguishes my documented scene composition, environment lighting, fog, moon material, barrel/UV work and longsword modeling from the group's collaborative environment, procedural placement, character animation and video. Evidence is taken from the GDD's individual asset sections (pages 126, 140, 230, 232) and environment contribution screenshots (pages 254–256), plus frames extracted from the trailer near 0:33 and 0:37. The large group GDD itself and external reference images are not included. No Blender project file was supplied and no additional scene was generated or rendered. This is an academic cinematic environment, not a released, playable game.
+
+To update an existing GitHub Pages site, replace or merge the portfolio's HTML, JS, CSS, and the complete assets/forgotten-century directory. Retain any personalized PROFILE and project URLs in script.js. Review team permission and asset/music licensing before public publication. The prior portfolio project galleries remain intact.
