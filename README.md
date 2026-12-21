@@ -11,17 +11,17 @@ Welcome to my development portfolio. I build software that addresses practical p
 | Project | Overview | Technologies |
 | --- | --- | --- |
 | **Healthy Mama** | A family caregiving coordination PWA for appointments, care coverage, medications, shared concerns, contacts and financial tracking. In development. | Next.js, React, TypeScript, Tailwind CSS, Supabase |
-| **Echoes of Elaria** | A collaborative third-person fantasy RPG. My contributions include component-based dialogue and quests, inventory and consumables, key-gated progression, combat feedback and a boss encounter. | Unreal Engine, Blueprints, UMG, DataTables |
+| **Echoes of Elaria** | A playable collaborative third-person fantasy RPG prototype set in the Verdant Flats, with an original gameplay showcase and development gallery. My contributions include component-based dialogue and quests, inventory and consumables, key-gated progression, combat feedback and the Fell Ogre boss encounter. | Unreal Engine, Blueprints, UMG, DataTables |
 | **DailyDish** | A meal-kit storefront with customer shopping and role-based catalog-management workflows. | Node.js, Express, EJS, Bootstrap, MongoDB |
 | **The Forgotten Century** | A collaborative dark fantasy concept. My Blender work includes environmental composition, lighting, volumetric fog, materials, UV mapping and individual props. | Blender, 3D modeling, material nodes, environment art |
 | **Hotel Reservation System** | A JavaFX reservation kiosk and staff console with date-aware availability, guest management, housekeeping and persistent local billing records. Portfolio extension of a course project. | Java, JavaFX, JDBC, SQLite, Maven |
 | **Emora** | A reflection and counselling-preparation workspace with journal records, session planning, coping exercises, personal goals and progress visualizations. Non-AI portfolio extension of a team prototype. | React, Vite, Node.js, Express, PostgreSQL |
 
-Project details on the website include original screenshots, technical breakdowns, and a team cinematic trailer where applicable. Echoes of Elaria currently has an illustrative preview and a technical case study rather than gameplay footage.
+Project details include original screenshots, technical breakdowns, an edited Echoes of Elaria gameplay showcase and an earlier systems demo, and The Forgotten Century team cinematic trailer. Echoes of Elaria’s captures show the actual prototype and earlier development builds, not a released game.
 
 ## Technical overview
 
-The portfolio itself is built with semantic HTML, CSS and vanilla JavaScript. It includes a responsive layout, project-category filters, keyboard-closeable project dialogs, interactive media galleries and an embedded trailer player. It is hosted as a static website through GitHub Pages; the applications shown in the portfolio are separate projects.
+The portfolio itself is built with semantic HTML, CSS and vanilla JavaScript. It includes a responsive layout, project-category filters, keyboard-closeable project dialogs, interactive media galleries and embedded gameplay and trailer playback. It is hosted as a static website through GitHub Pages; the applications shown in the portfolio are separate projects.
 
 ## Run locally
 

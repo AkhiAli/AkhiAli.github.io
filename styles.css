@@ -54,3 +54,6 @@
 .trailer-caption p{font-size:13px;color:#b5c5d2;line-height:1.65;margin:0;max-width:78%}
 .trailer-caption a{font-size:12px;font-weight:700;color:var(--accent);white-space:nowrap}
 @media(max-width:600px){.trailer-caption{flex-direction:column;gap:7px}.trailer-caption p{max-width:100%}}
+
+/* Keep the actual Verdant Flats landmarks visible in the project-card crop. */
+.elaria-real-preview img{object-position:center 56%}

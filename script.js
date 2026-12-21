@@ -49,23 +49,47 @@ const PROJECTS = {
     ]
   },
   elaria: {
-    category: 'GAME DEVELOPMENT · TEAM PROJECT', title: 'Echoes of Elaria',
-    description: 'A third-person fantasy role-playing game developed as a team project in Unreal Engine 5.8. The player explores the Verdant Flats, interacts with NPCs, completes quests, collects and uses items, unlocks routes and encounters enemies. My GitHub contributions span core gameplay systems, the player interaction experience and a boss encounter.',
+    category: 'GAME DEVELOPMENT · GAM537 TEAM PROJECT', title: 'Echoes of Elaria',
+    description: 'A playable third-person open-world fantasy RPG prototype built as a team in Unreal Engine 5.8. As aspiring adventurer Alaric, players explore the Verdant Flats, collect treasure, accept quests and discover a portal leading to the Fell Ogre. My contributions focus on reusable Blueprint gameplay systems, player interaction, inventory and the boss encounter.',
     highlightsHeading: 'My contributions',
     highlights: [
-      'Implemented the dialogue and quest systems using Blueprint actor components, DataTables, structured dialogue options and quest data.',
-      'Developed inventory item-use functionality, including consumable handling and a separate quest-item inventory.',
-      'Implemented key-based gates and refined the interaction range and on-screen prompt.',
-      'Added attacking and health-bar feedback, plus the boss fight and its AI behavior assets.'
+      'Implemented component-based NPC dialogue and quests using Blueprint actor components, structured dialogue options and DataTables; connected quest objectives, acceptance, tracking and turn-in feedback.',
+      'Developed inventory item-use functionality, including a reusable consumable handler and separate quest-item inventory.',
+      'Implemented key-based gates and refined contextual interaction prompts and interaction range.',
+      'Added attacking and health-bar feedback, and implemented the boss fight with its AI behavior assets.'
     ],
-    tags: ['Unreal Engine 5.8','Blueprints','UMG','DataTables','Behavior Trees'], repo: '', demo: '',
+    tags: ['Unreal Engine 5.8','Blueprints','UMG','DataTables','Enhanced Input','Behavior Trees'], repo: '', demo: '',
+    trailer: {
+      heading: 'Gameplay showcase',
+      src: 'assets/elaria/echoes-of-elaria-gameplay.mp4',
+      poster: 'assets/elaria/01-verdant-flats.webp',
+      specs: '0:37 · 1080p',
+      caption: 'An edited, silent showcase from the team’s supplied gameplay recording: Verdant Flats exploration, the Fell Ogre quest, the portal and boss encounter. The opening is an original environment screenshot; the remaining footage is captured in-game, with a brief hold on the quest offer.'
+    },
+    developmentReel: {src:'assets/elaria/echoes-of-elaria-development.mp4', label:'Watch earlier systems demo (0:16) ↗'},
     systems: [
-      {title:'NPC dialogue & quests', detail:'Reusable actor components separate dialogue, quest-giving and quest-log responsibilities. DataTables and UI widgets support conversation options, quest objectives, progress and rewards.', assets:['BPAC_DialogueComponent','BPAC_QuestGiverComponent','BPAC_QuestLogComponent','DT_Dialogue · DT_QuestData']},
-      {title:'Inventory & progression', detail:'Inventory and quest-item components, a consumable handler and key-gated progression provide a reusable foundation for pickups, item use and unlocking routes.', assets:['BPAC_InventoryComponent','BPAC_QuestInventory','BPFL_ConsumableHandler','BP_KeyGate']},
-      {title:'Interaction & HUD', detail:'Contextual interaction prompts, quest indicators, inventory UI and health bars help connect the gameplay systems to the player.', assets:['BP_PlayerCharacter','WBP_InteractPrompt','WBP_InventoryUI','WBP_HealthBar']},
-      {title:'Boss encounter', detail:'A dedicated boss map, AI controller, behavior tree and attack, chase and patrol task assets establish the encounter’s gameplay structure.', assets:['Bossfight map','BP_AI_Boss','BT_Boss','BT_Task_BossAttack']}
+      {title:'NPC dialogue & quests', detail:'Reusable components and DataTables separate dialogue, quest-giving and quest-log responsibilities. The prototype supports collect, location and interact objectives, live progress, turn-in rewards and completed-quest state.', assets:['BPAC_DialogueComponent','BPAC_QuestGiverComponent','BPAC_QuestLogComponent','DT_Dialogue · DT_QuestData','BP_MasterQuest']},
+      {title:'Inventory & progression', detail:'Inventory and quest-item components, a consumable handler and key-gated progression provide reusable pickup and item-use logic. In the documented team progression loop, offering 100 treasure to complete the shrine quest unlocks the Gate of Echoes via an event dispatcher.', assets:['BPAC_InventoryComponent','BPAC_QuestInventory','BPFL_ConsumableHandler','BP_KeyGate']},
+      {title:'Interaction & HUD', detail:'Contextual E interaction prompts, NPC quest markers, the J quest journal, the tracked objective, live treasure count and health bars connect game systems to the player. The journal separates main, side and completed quests.', assets:['BP_PlayerCharacter','WBP_InteractPrompt','WBP_QuestTracker','WBP_QuestLog','WBP_HealthBar']},
+      {title:'Boss encounter', detail:'A dedicated boss map, AI controller, behavior tree and attack, chase and patrol task assets establish the Fell Ogre encounter. The gameplay recording shows the fight and changing player and boss health bars.', assets:['Bossfight map','BP_AI_Boss','BT_Boss','BT_Task_BossAttack']}
     ],
-    experience: ['Explore the Verdant Flats and approach NPCs to interact, converse and accept quests.','Track objectives through the quest interface; collect items, use consumables and unlock key-controlled routes.','Encounter hostile characters and the boss, with health and combat feedback to guide play.']
+    experience: ['Explore the Verdant Flats by following landmarks, discovering treasure and managing health around hazards.','Approach a quest-giver, review the objective, accept the quest and track progress in the quest journal; return to turn in completed objectives.','Unlock routes, discover the shrine portal and enter the arena to challenge the Fell Ogre.'],
+    galleryDir: 'elaria', galleryHeading: 'Gameplay & development gallery',
+    galleryIntro: 'Original gameplay captures and earlier prototype screens, plus selected technical evidence from our design document. The environment, general guard AI and other team systems are collaborative; my individual contributions are described above.',
+    gallery: [
+      {file:'01-verdant-flats.webp',label:'Verdant Flats',title:'The Verdant Flats — world overview',caption:'The team’s original aerial environment capture shows the lake, village, forest, Echo Crystal and pink trees. These distinctive landmarks help orient exploration.'},
+      {file:'02-npc-quest.webp',label:'Quest interaction',title:'Accepting the Fell Ogre quest',caption:'The contextual interaction prompt and quest offer show the objective to slay the Fell Ogre, with Accept and Decline choices.'},
+      {file:'03-portal.webp',label:'Shrine portal',title:'Discovering the portal',caption:'Alaric approaches the glowing torii gate amid the trees. The latest gameplay recording shows the portal leading into the boss arena.'},
+      {file:'04-boss-encounter.webp',label:'Boss arena',title:'Entering combat with the Fell Ogre',caption:'The player approaches the boss inside a dedicated arena, with separate player and boss health displays.'},
+      {file:'05-combat.webp',label:'Combat feedback',title:'Health changes during the boss encounter',caption:'A later moment in the recorded fight shows the player’s reduced health and the boss health bar during combat.'},
+      {file:'06-quest-objective.webp',label:'Quest objectives',title:'Quest journal and collect objective',caption:'Earlier prototype journal screen showing the 100-treasure objective, a progress indicator, and the main, side and completed categories.'},
+      {file:'07-quest-completed.webp',label:'Quest completion',title:'Completed quest state',caption:'The lab capture shows the Collect, Location and Interact quests moved into the Completed Quests list.'},
+      {file:'08-ancient-shrine.webp',label:'Shrine scene',title:'Ancient Shrine in the forest',caption:'An earlier gameplay capture frames the illuminated shrine with trees, dramatic shadows and the treasure and health HUD.'},
+      {file:'09-sunset.webp',label:'Day–night',title:'Changing light across Verdant Flats',caption:'An earlier build demonstrates the day-night lighting cycle, with the Echo Crystal region still recognizable as the light changes.'},
+      {file:'10-shrine-layout.webp',label:'World design',title:'Shrine clearing and composition',caption:'A development viewport shows the shrine as a strong visual focal point, surrounded by trees and lit by cyan effects.'},
+      {file:'11-quest-blueprint.webp',label:'Quest Blueprint',title:'Enhanced Input opens the quest journal',caption:'The original Blueprint graph connects the quest-log input action to creation of the WBP Quest Log widget and Add to Viewport.'},
+      {file:'12-sentinel-behavior-tree.webp',label:'Guard AI',title:'Team guard AI behavior tree',caption:'The GDD’s original Behavior Tree shows a selector with chase/attack and patrol branches, demonstrating the team’s navigation and behavior architecture.'}
+    ]
   },
   daily: {
     category: 'FULL-STACK WEB APPLICATION', title: 'DailyDish Meal Kit Platform',
@@ -256,6 +280,10 @@ function renderTrailer(project) {
   if (!project.trailer) return;
   const trailer = project.trailer;
   trailerSection.hidden = false;
+  const heading = trailer.heading || 'Cinematic trailer';
+  document.getElementById('trailer-heading').textContent = heading;
+  trailerVideo.setAttribute('aria-label', project.title + ' — ' + heading);
+  document.getElementById('trailer-full-link').textContent = trailer.heading ? 'Open gameplay ↗' : 'Open trailer ↗';
   trailerVideo.poster = trailer.poster;
   trailerVideo.src = trailer.src;
   document.getElementById('trailer-specs').textContent = trailer.specs;
@@ -329,7 +357,7 @@ document.querySelectorAll('.project-detail').forEach(button => button.addEventLi
   document.getElementById('dialog-tags').replaceChildren(...p.tags.map(t => { const span=document.createElement('span'); span.textContent=t; return span; }));
   const links = document.getElementById('dialog-links');
   links.replaceChildren();
-  [['View source code ↗',p.repo],['Live demo ↗',p.demo]].forEach(([label,url]) => {
+  [['View source code ↗',p.repo],['Live demo ↗',p.demo],[p.developmentReel?.label,p.developmentReel?.src]].forEach(([label,url]) => {
     if (!url) return;
     const a=document.createElement('a'); a.href=url; a.textContent=label; a.target='_blank'; a.rel='noopener noreferrer'; links.append(a);
   });
