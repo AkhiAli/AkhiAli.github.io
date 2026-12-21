@@ -3,9 +3,9 @@
  * Use your real contact links below. Empty strings hide external buttons.
  */
 const PROFILE = {
-  email: '',
-  github: '',
-  linkedin: ''
+  email: 'abu.ali8135@gmail.com',
+  github: 'https://github.com/AkhiAli',
+  linkedin: 'www.linkedin.com/in/abu-ubaidah-ali'
 };
 
 /**
