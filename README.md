@@ -19,6 +19,13 @@ Welcome to my development portfolio. I build software that addresses practical p
 
 Project details include original screenshots, technical breakdowns, an edited Echoes of Elaria gameplay showcase and an earlier systems demo, and The Forgotten Century team cinematic trailer. Echoes of Elaria’s captures show the actual prototype and earlier development builds, not a released game.
 
+## Interactive project demos
+
+- [Healthy Mama — browser-only demo](https://akhiali.github.io/demos/healthy-mama/): a static export of the existing Next.js interface, using fictional caregiving records, local-in-tab edits, financial workflows and reset. Family authentication, shared records, receipt uploads and service-worker installation are excluded.
+- [Emora — browser-only demo](https://akhiali.github.io/demos/emora/): the React interface and a browser-only sample-data adapter supporting journal entries, sessions, reflection exercises, goals, progress and export. No real accounts, backend database, encryption, or AI run in this public demonstration.
+
+The public demos do not send entered records to a server. Changes are held in browser-tab storage (or memory if storage is unavailable); do not enter personal, medical or financial information. Both can be reset. Screenshots and technical case studies also describe the separate full-stack projects.
+
 ## Technical overview
 
 The portfolio itself is built with semantic HTML, CSS and vanilla JavaScript. It includes a responsive layout, project-category filters, keyboard-closeable project dialogs, interactive media galleries and embedded gameplay and trailer playback. It is hosted as a static website through GitHub Pages; the applications shown in the portfolio are separate projects.
@@ -38,7 +45,7 @@ Alternatively, serve the directory with a local HTTP server:
 python -m http.server 8000
 ```
 
-Open **http://localhost:8000**. No package installation or build step is required.
+Open **http://localhost:8000**. No package installation or build step is required for the committed portfolio or built public demos. Use the HTTP server when opening the demos, since the Next.js export uses the deployed subdirectory. Keep the root `.nojekyll` file so GitHub Pages serves Next.js’s `_next` assets.
 
 ## Project media and scope
 

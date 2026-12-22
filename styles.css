@@ -69,3 +69,13 @@
 .contact-wrap>.contact-email-note{font-size:12px;color:#b7cbd3;margin:12px 0 0;min-height:20px;max-width:480px}
 .contact-section .contact-actions{margin-top:22px}
 @media(max-width:520px){.contact-email-card{flex-direction:column;align-items:stretch;text-align:center;gap:14px;padding:17px}.contact-email-copy{width:100%}}
+
+/* Direct interactive demo access and expanded skills taxonomy. */
+.project-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.project-actions .project-detail{margin-top:0}
+.project-demo{display:inline-flex;align-items:center;background:var(--accent);color:#0c1b1c;font-weight:700;font-size:12px;border:1px solid var(--accent);border-radius:7px;padding:8px 12px;white-space:nowrap;transition:background .2s,color .2s}
+.project-demo:hover{background:#b4f2dc;color:#0c1b1c}
+.skills-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.skill-group p{font-size:13px;line-height:1.75}
+@media(max-width:980px){.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.skills-grid{grid-template-columns:1fr}.project-actions{gap:10px}}

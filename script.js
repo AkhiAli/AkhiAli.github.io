@@ -15,7 +15,7 @@ const PROFILE = {
 const PROJECTS = {
   care: {
     category: 'WEB APPLICATION · IN DEVELOPMENT', title: 'Healthy Mama — Caregiving Coordination',
-    description: 'A full-stack progressive web app built to help family members coordinate care from a shared workspace. Healthy Mama brings appointments, daily caregiver coverage, contacts, medication schedules, concerns, notes and financial tracking into a single responsive interface, with Supabase-backed family circles and an isolated fictional demo mode.',
+    description: 'A full-stack progressive web app built to help family members coordinate care from a shared workspace. Healthy Mama brings appointments, daily caregiver coverage, contacts, medication schedules, concerns, notes and financial tracking into a single responsive interface, with Supabase-backed family circles and an isolated fictional demo mode. The public interactive demo runs in the browser with fictional records; connected circles, receipt uploads and PWA installation are excluded from the demo.',
     highlights: [
       'Dashboard with upcoming appointments, uncovered caregiver days, priority concerns and payment reminders',
       'Searchable past and upcoming appointments, a shared calendar, and weekly shift planning',
@@ -24,7 +24,7 @@ const PROJECTS = {
       'Recurring caregiver payment plans with flat or hourly rates, due dates, payment history, and downloadable calendar reminders',
       'Responsive installable PWA interface; Supabase authentication, family invitations and database row-level access rules'
     ],
-    tags: ['Next.js','React','TypeScript','Tailwind CSS','Supabase','PostgreSQL','PWA'], repo: '', demo: '',
+    tags: ['Next.js','React','TypeScript','Tailwind CSS','Supabase','PostgreSQL','PWA'], repo: '', demo: 'demos/healthy-mama/',
     galleryDir: 'healthy-mama',
     galleryIntro: 'Original Healthy Mama application screens captured in its isolated fictional demo. No real family, medical, or financial records were used.',
     gallery: [
@@ -187,7 +187,7 @@ const PROJECTS = {
   },
   emora: {
     category: 'FULL-STACK WEB APP · TEAM PROJECT / PORTFOLIO EXTENSION', title: 'Emora — Emotional Growth Companion',
-    description: 'Emora began as a PRJ566 team prototype and Software Design Specification for a personal reflection workspace between counselling sessions. This functional portfolio extension implements the practical non-AI workflows using React, Express and embedded PostgreSQL, with genuine persistence, account-specific data access and a responsive interface.',
+    description: 'Emora began as a PRJ566 team prototype and Software Design Specification for a personal reflection workspace between counselling sessions. This functional portfolio extension implements the practical non-AI workflows using React, Express and embedded PostgreSQL, with genuine persistence, account-specific data access and a responsive interface. The public interactive demo uses the same frontend with a browser-only sample-data adapter, without account authentication, a database, or AI.',
     highlights: [
       'Account registration and sign-in with salted scrypt passwords, cookie sessions, owner-scoped record access and AES-256-GCM encrypted record content',
       'Searchable journal entries with emotion, numeric intensity, triggers, thoughts and physical sensations; server-side date and required-field validation',
@@ -196,7 +196,7 @@ const PROJECTS = {
       'JSON data export, account deletion, always-available support resources and a limited keyword-based prompt; no AI, clinical claims or real wellness data',
       'Twelve passing API integration tests, a database-restart persistence test included in that total, and an actual desktop and mobile browser walkthrough'
     ],
-    tags: ['React','Vite','Node.js','Express','PostgreSQL','PGlite','AES-256-GCM'], repo: '', demo: '',
+    tags: ['React','Vite','Node.js','Express','PostgreSQL','PGlite','AES-256-GCM'], repo: '', demo: 'demos/emora/',
     galleryDir: 'emora',
     galleryIntro: 'Genuine screenshots from the upgraded Emora application running against its embedded PostgreSQL demo database. All records are fictional. The original project was collaborative; this extension is a portfolio demonstration, not a medical or crisis service. AI processing is excluded. Calendar reminders require import into a calendar application.',
     gallery: [
@@ -404,7 +404,7 @@ document.querySelectorAll('.project-detail').forEach(button => button.addEventLi
   document.getElementById('dialog-tags').replaceChildren(...p.tags.map(t => { const span=document.createElement('span'); span.textContent=t; return span; }));
   const links = document.getElementById('dialog-links');
   links.replaceChildren();
-  [['View source code ↗',p.repo],['Live demo ↗',p.demo],[p.developmentReel?.label,p.developmentReel?.src]].forEach(([label,url]) => {
+  [['View source code ↗',p.repo],['Try interactive demo ↗',p.demo],[p.developmentReel?.label,p.developmentReel?.src]].forEach(([label,url]) => {
     if (!url) return;
     const a=document.createElement('a'); a.href=url; a.textContent=label; a.target='_blank'; a.rel='noopener noreferrer'; links.append(a);
   });
